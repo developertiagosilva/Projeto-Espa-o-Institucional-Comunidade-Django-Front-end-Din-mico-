@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site e Blog</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Bem-vindo ao Nosso Projeto</h1>
+    <div class="nome_serie">O Segredo de Widow’s Bay</div>
+    
+    
+    <!-- Estrutura do Carrossel -->
+    <div class="carousel-container">
+        <div class="carousel-slide">
+            <!-- Imagem 1 (Envie para onde quiser mudando o href) -->
+            <a href="https://www.youtube.com/watch?v=goIP_uTmw3Y" target="_blank" class="carousel-item active">
+                <img src="{% static 'core/imagens/sua_foto.jpg' %}" alt="Slide 1">
+            </a>
+            
+            <!-- Imagem 2 -->
+            <a href="https://www.youtube.com/watch?v=Vq0dn6KusKs" target="_blank" class="carousel-item">
+                <img src="{% static 'core/imagens/sua_foto_copia1.jpg' %}" alt="Slide 2">
+            </a>
+            
+            <!-- Imagem 3 -->
+            <a href="#" class="carousel-item">
+                <img src="{% static 'core/imagens/sua_foto_copia2.jpg' %}" alt="Slide 3">
+            </a>
+
+            <!-- Imagem 4 (Exemplo de como adicionar mais fotos) -->
+            <a href="#" class="carousel-item">
+                <img src="{% static 'core/imagens/sua_foto.jpg' %}" alt="Slide 4">
+            </a>
+        </div>
+
+        <!-- Botões de Controle -->
+        <button class="carousel-btn prev" id="carousel-prev">&#10094;</button>
+        <button class="carousel-btn next" id="carousel-next">&#10095;</button>
+    </div>
+</header>
+
+    <div class="container">
+        
+        <section class="videos-section">
+            <div class="video-box">
+                <h3>Vídeo em Destaque 1</h3>
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.youtube.com/embed/goIP_uTmw3Y?origin=http://127.0.0.1:8000" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>        
+                </div>
+            </div>
+            <div class="video-box">
+                <h3>Vídeo em Destaque 2</h3>
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.youtube.com/embed/Vq0dn6KusKs?origin=http://127.0.0.1:8000" 
+                        title="O Segredo de Widow's Bay - Teaser" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="texto-section">
+            <h2>Sobre a série</h2>
+            <p>Este é o corpo central do site. Aqui você pode inserir textos institucionais, artigos ou descrições sobre o objetivo do seu projeto. O layout foi estruturado para manter uma leitura limpa e agradável, destacando as informações mais importantes logo abaixo dos conteúdos multimídia.</p>
+        </section>
+
+        <section class="blog-section">
+            <h2>Comunidade e Comentários</h2>
+
+            <form class="form-comentario" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="nome">Seu Nome:</label>
+                    <input type="text" id="nome" name="autor" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="comentario">Seu Comentário:</label>
+                    <textarea id="comentario" name="texto" rows="4" placeholder="Deixe sua opinião aqui..." required></textarea>
+                </div>
+                <button type="submit" class="btn-enviar">Enviar Comentário</button>
+            </form>
+
+            <div id="lista-comentarios">
+                {% for comentario in comentarios %}
+                <div class="comentario-card">
+                    <div class="comentario-autor">{{ comentario.autor }}</div>
+                    <div class="comentario-data">{{ comentario.data_criacao|date:"d/m/Y H:i" }}</div>
+                    <p>{{ comentario.texto }}</p>
+                </div>
+                {% empty %}
+                <p style="text-align: center; color: #7f8c8d;">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+                {% endfor %}
+            </div> <div class="ver-mais-container">
+                <button id="btn-expandir" class="btn-ver-mais">+</button>
+            </div>
+        </section>
+
+    </div> <script src="{% static 'core/js/script.js' %}"></script>
+
+</body>
+</html>
